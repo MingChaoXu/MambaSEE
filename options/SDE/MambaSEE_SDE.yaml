@@ -1,0 +1,105 @@
+JOBS: 8
+TEST_ONLY: false
+LOG_INTERVAL: 10
+TRAIN_BATCH_SIZE: 2
+VAL_BATCH_SIZE: 2
+START_EPOCH: 0
+END_EPOCH: 40
+VAL_INTERVAL: 1
+MODEL_SANING_INTERVAL: 1
+MIX_PRECISION: true
+RESUME:
+  PATH: null
+  TYPE: null
+  SET_EPOCH: true
+LAUNCHER: ParallelLaunch
+SEED: 9527
+IS_CUDA: true
+
+OPTIMIZER:
+  NAME: AdamW
+  LR: 0.0004
+  WEIGHT_DECAY: 0.01
+  LR_SCHEDULER: cosine
+  end_epoch: 40
+
+LOSS:
+  - NAME: l1_charbonnier_loss
+    WEIGHT: 1
+  - NAME: gradient_loss
+    WEIGHT: 1
+  # Enable this term when temporal supervision is required.
+  # - NAME: temporal_difference_loss
+  #   WEIGHT: 1
+
+METRICS:
+  - NAME: PSNR
+  - NAME: PSNR-Linear_N
+  - NAME: SSIM
+
+DATASET:
+  NAME: seeing_dynamic_with_event
+  root: ./data/SDE_dataset/sde_release_all
+  in_frames: 3
+  temporal_sampling_mode: fifo
+  pad_testing_temporal_boundary: true
+  single_output: true
+  crop_h: 256
+  crop_w: 256
+  event_representation_config:
+    type: voxel_grid
+    channel: 192
+    scale: 5
+    to_bin: true
+
+MODEL:
+  NAME: MambaSEE
+  input_frames: 3
+  event_moments: 192
+  C1: 64
+  C2: 64
+  loop: 1
+  exposure_sample_num: 0
+  SEE_config:
+    position_embedding: "bayer_pattern"
+    w_xy_coords: true
+    position_embedding_type: "learning:1x1+1x1"
+    exposure_embedding_type: "learning:1x1+1x1"
+
+    # MASE: Mamba Additive Spatial Encoder.
+    # Each spatial branch uses GSSB: Global State-Space Block.
+    mase_config:
+      d_state: 16
+      inner_rank: 32
+      num_tokens: 64
+      mlp_ratio: 2.0
+
+    temporal_fusion_config:
+      enabled: true
+      type: "fifo_gru"
+      output_frame: "last"
+      temporal_gru_downsample: 2
+      temporal_gru_hidden_channels: 48
+      temporal_gru_kernel_size: 3
+      temporal_gru_bidirectional: true
+      temporal_gru_direction_mode: "backward_then_forward"
+      quantization:
+        enabled: true
+        weight_bits: 8
+        activation_bits: 8
+        quant_min: -128
+        quant_max: 127
+        quantize_gate_delta: true
+
+    dwconv_decoder_config:
+      num_groups: 4
+      blocks_per_group: 2
+      kernel_size: 5
+      dilations: [1, 2, 3, 1]
+      expansion: 2.0
+
+VISUALIZATION:
+  folder: ./vis
+  tag: MambaSEE_SDE
+  intermediate_visualization: false
+  ONLY_VIS: false
