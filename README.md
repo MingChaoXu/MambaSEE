@@ -4,6 +4,8 @@ Official PyTorch implementation of **MambaSEE: Event-Guided Broad-Range Brightne
 
 **Authors:** Mingchao Xu, Yunfan Lu\* (*\*Corresponding author*)
 
+[Project Page](https://mingchaoxu.github.io/MambaSEE/)
+
 **MambaSEE** is a compact spatiotemporal architecture for event-guided broad-range brightness restoration. It combines RGB frames, event voxels, and a target exposure prompt through fixed-width additive spatial Mamba modeling, a quantization-aware FIFO ConvGRU, and an exposure-conditioned depthwise-convolution decoder.
 
 The main model is implemented in:
