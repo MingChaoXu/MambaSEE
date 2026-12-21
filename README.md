@@ -190,10 +190,11 @@ If you find this repository helpful in your research, please cite:
 
 ```bibtex
 @inproceedings{xu2027mambasee,
-  title={MambaSEE: Event-Guided Broad-Range Brightness Restoration},
-  author={Xu, Mingchao and Lu, Yunfan},
-  booktitle={International Conference on Learning Representations (ICLR)},
-  year={2027}
+  author    = {Mingchao Xu and Yunfan Lu},
+  title     = {{MambaSEE}: Event-Guided Broad-Range Brightness Restoration},
+  booktitle = {The Fifteenth International Conference on Learning Representations},
+  year      = {2027},
+  url       = {https://openreview.net/forum?id=tppSfpxbWH}
 }
 ```
 
